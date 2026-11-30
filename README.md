@@ -1,67 +1,53 @@
-# nts — web
+# nts
 
-Landing page for **nts**, a local-first note-taking app. The site also ships the
-app itself as an interactive demo: the same editor, search, tags and keyboard
-model, running in the browser.
+**La nota es la página.**
 
-The newest surface is direction **E**, a pannable board of pinned captures;
-direction **D** is the dark stage with the live app window; **A**, **B** and
-**C** are earlier art-direction prototypes kept behind the dev picker.
+nts es una app de escritorio para escribir notas. Abres una nota, escribes y
+cierras: no hay botón de guardar, ni pantalla de bienvenida, ni carpetas que se
+queden a medias. Lo que escribes se queda, y todo vive en tu propio equipo.
 
-## Run
+Esta página es la presentación de nts: la app funcionando dentro del hero, cuatro
+capturas reales de la app y un film corto grabado usándola.
 
-```sh
-bun install
-bun run dev        # http://127.0.0.1:5173/?v=e
-bun run build      # tsc + vite build into dist/
-bun run preview    # serve the build on 127.0.0.1:4173
-```
+## Qué puedes hacer con nts
 
-- `?app=1` — the app, full screen (write, tag, pin, `⌘K`, `N`).
-- `?v=e` — the board: a pannable surface of pinned captures, a glass tool rail,
-  a minimap, the live film, an R3F note graph and a liquid-metal mark (default).
-- `?v=d` — dark stage, live app window, pinned captures, film.
-- `?v=a` letterpress · `?v=b` ledger · `?v=c` riso; keys `1`–`5` switch in dev.
+**Escribir.** Markdown de verdad: títulos, listas, código, tablas. El texto es el
+formato, sin bloques que arrastrar ni menús que abrir.
 
-## Stack
+**Ordenar.** Carpetas dentro de carpetas, hasta donde necesites. Una nota puede
+estar en una carpeta del viaje, llevar dos o tres etiquetas y tener uno de cuatro
+estados, si te apetece usarlos.
 
-React 19 + TypeScript, built with Vite. Direction E adds
-`@shadergradient/react` (three.js + react-three-fiber), an adapted MIT port of
-`dashersw/liquid-glass-js` (`src/vendor/liquidGlass.ts`) and an adapted MIT port
-of `collidingScopes/liquid-logo` (`src/components/LiquidMark.tsx`). Everything
-else is plain CSS with per-direction tokens in `src/styles/`.
+**Encontrar.** Escribes y aparece. La búsqueda mira título, cuerpo y etiquetas:
+«lisboa» deja la lista en las notas del viaje y abres la que buscabas. `⌘K` abre
+la paleta de comandos desde cualquier sitio, `N` crea una nota.
 
-```
-src/
-  app/          the editor (NtsApp) — full screen at ?app=1, embedded in D
-  variants/     PageA–PageE, one per direction
-  components/   film, note orbit, chapter minis, reveal
-  styles/       site.css (shared) + a.css…e.css (direction tokens)
-  vendor/       adapted shaders
-public/media/   stills and film recorded from the desktop app
-worker/         asset worker used by deploy.json
-```
+**Conectar.** Dentro de una nota escribes `[[el título de otra]]` y las dos quedan
+enlazadas: la otra te devuelve el enlace en sus backlinks. nts no adivina de qué
+hablan tus notas; el enlace lo pones tú.
 
-## Media
+**Mirar el mapa.** El grafo dibuja lo que ya escribiste como un cerebro que gira.
+Hay tres vistas —3D, cortex y folders— y cada región lleva el nombre de una
+carpeta. Es el índice, no otra cosa que mantener.
 
-`public/media/nts-{escribir,carpetas,grafo,buscar}.png` and `nts-film.{mp4,jpg}`
-come from the real desktop app (`NTS.exe`, v1.3.0), driven over the Chrome
-DevTools Protocol: markdown editor, nested folders, the Brain Graph and a
-«lisboa» search. Stills are 1600×1000; the film is 1280×800, 11.96 s, and it
-creates a note, creates a folder, then zooms out and drags the graph.
+**Trabajar sin red.** Todo está en tu dispositivo. Si te quedas sin conexión,
+sigues escribiendo; cuando vuelve, se pone al día sola.
 
-They are evidence, not decoration: never replace them with mockups. Re-record
-rather than redraw, and rebuild so Vite copies `public/media` into `dist/`.
+**Llevarte tus datos.** Las notas se guardan como `.json` legible en tu disco.
+Exportas cuando quieras y no dependes de nadie para abrirlas.
 
-`scripts/record-app.mjs` and `scripts/record-film.mjs` capture the in-page demo
-and the film.
+## Dónde
 
-## Deploy
+nts funciona en **Windows** y **Linux**. La versión actual es la 1.3.0 y las
+descargas están en [las releases del proyecto](https://github.com/lyfthora/nts/releases).
 
-`deploy.json` uploads `dist/` with `worker/index.js` serving assets through the
-platform `ASSETS` binding.
+## Capturas y film
 
-## Docs
+Las cuatro capturas y el film de esta página se grabaron usando la app real, con
+una sesión abierta: crear una nota, crear una carpeta dentro de otra, buscar
+«lisboa», alejar el Brain Graph y arrastrarlo. No hay mockups ni montaje, y el film
+corre a velocidad real.
 
-`DESIGN.md` is the art direction brief; `.agents/skills/nts-surface/SKILL.md`
-covers how the app, the surfaces and the captures fit together.
+---
+
+© 2026 nts · notas sin ceremonia
