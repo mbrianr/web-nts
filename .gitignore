@@ -2,6 +2,10 @@ node_modules
 dist
 .preview
 .freebuff
+.agents
+.github
+agents
+design
 *.local
 *.log
 *.tsbuildinfo
