@@ -10,3 +10,7 @@ dist
 *.tsbuildinfo
 .wrangler
 .DS_Store
+
+# notas locales de agentes y diseño, no van al repo
+AGENTS.md
+DESIGN.md
