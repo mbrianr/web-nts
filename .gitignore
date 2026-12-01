@@ -4,11 +4,9 @@ dist
 .freebuff
 .agents
 .github
-.agents
 .design
 *.local
 *.log
 *.tsbuildinfo
+.wrangler
 .DS_Store
-.env
-.env.*
