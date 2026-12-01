@@ -4,7 +4,9 @@ import { useInView } from '../lib/observe';
 
 /**
  * The product film, recorded from the real nts app (scripts/record-app.mjs).
- * Near the viewport only, paused offscreen, pausable, poster under reduced motion.
+ * Near the viewport only, paused offscreen, pausable. Under reduced motion it
+ * renders the film paused on its poster instead of hiding the video, and the
+ * play button stays available.
  */
 export default function NtsFilm() {
   const reduce = useReducedMotion();
@@ -14,20 +16,24 @@ export default function NtsFilm() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    if (reduce) setPlaying(false);
+  }, [reduce]);
+
+  useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (reduce || !inView || !playing) {
+    if (!inView || !playing) {
       video.pause();
       return;
     }
     void video.play().catch(() => setPlaying(false));
-  }, [inView, playing, reduce]);
+  }, [inView, playing]);
 
   return (
     <figure className="d-player" ref={ref}>
-      <div className={`d-player-frame${ready ? ' is-ready' : ''}${playing && !reduce ? ' is-playing' : ''}`}>
+              <div className={`d-player-frame${ready ? ' is-ready' : ''}${playing ? ' is-playing' : ''}`}>
         <img className="d-player-poster" src="/media/nts-film.jpg" alt="" width={1280} height={800} />
-        {inView && !reduce && (
+        {inView && (
           <video
             ref={videoRef}
             className="d-player-video"
@@ -56,11 +62,9 @@ export default function NtsFilm() {
         </p>
         <div className="d-player-controls">
           <span>00:16 · 1280 × 800 · sin audio</span>
-          {!reduce && (
-            <button type="button" aria-pressed={!playing} onClick={() => setPlaying((current) => !current)}>
-              {playing ? 'pausar' : 'reproducir'}
-            </button>
-          )}
+          <button type="button" aria-pressed={!playing} onClick={() => setPlaying((current) => !current)}>
+            {playing ? 'pausar' : 'reproducir'}
+          </button>
         </div>
       </figcaption>
     </figure>

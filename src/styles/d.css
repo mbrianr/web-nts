@@ -765,8 +765,23 @@
 /* ---------------- film ---------------- */
 
 .d-film {
-  padding: clamp(60px, 8vw, 104px) var(--dpad);
+  --dbar: 60px;
+  --d-film-width: min(1000px, 78vh);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--dbar));
+  min-height: calc(100svh - var(--dbar));
+  padding: clamp(28px, 4vw, 56px) var(--dpad);
   border-top: 1px solid var(--d-line);
+  scroll-margin-top: var(--dbar);
+}
+
+.d-film-head,
+.d-player {
+  width: 100%;
+  max-width: var(--d-film-width);
+  margin-inline: auto;
 }
 
 .d-film-head {
@@ -774,7 +789,7 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 22px 40px;
+  gap: 18px 40px;
 }
 
 .d-film-head .d-eyebrow {
@@ -804,7 +819,7 @@
 }
 
 .d-player {
-  margin: clamp(26px, 3.6vw, 40px) 0 0;
+  margin: clamp(18px, 2.4vw, 30px) auto 0;
 }
 
 .d-player-frame {
