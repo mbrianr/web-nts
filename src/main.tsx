@@ -1,22 +1,24 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
-import '@fontsource-variable/instrument-sans/index.css';
-import '@fontsource-variable/geist-mono/index.css';
-import './styles/tokens.css';
-import './styles/site.css';
-import './styles/d.css';
-import './styles/app.css';
+import './styles/nts/global.css';
+import './styles/nts/Dashboard.css';
+import './styles/nts/WindowBar.css';
+import './styles/nts/Sidebar.css';
+import './styles/nts/FolderTree.css';
+import './styles/nts/NotesListPanel.css';
+import './styles/nts/EditorPanel.css';
+import './styles/nts/MarkdownToolbar.css';
+import './styles/nts/StatusDropdown.css';
+import './styles/nts/TagsEditor.css';
+import './styles/web.css';
 import Root from './app/Root';
-import NtsApp from './app/NtsApp';
 
+const previousLanding = new URLSearchParams(window.location.search).get('v') === 'd';
 document.documentElement.classList.add('js');
-document.documentElement.dataset.variant = 'd';
-
-const appMode = new URLSearchParams(window.location.search).get('app') === '1';
-if (appMode) document.body.classList.add('app-mode');
+document.documentElement.dataset.variant = previousLanding ? 'd' : 'nts';
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>{appMode ? <NtsApp /> : <Root />}</StrictMode>,
+  <StrictMode>
+    <Root />
+  </StrictMode>,
 );

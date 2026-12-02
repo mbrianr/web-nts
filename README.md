@@ -2,51 +2,61 @@
 
 **La nota es la página.**
 
-nts es una app de escritorio para escribir notas. Abres una nota, escribes y
-cierras: no hay botón de guardar, ni pantalla de bienvenida, ni carpetas que se
-queden a medias. Lo que escribes se queda, y todo vive en tu propio equipo.
+nts es una app de escritorio para escribir notas. Está hecha con **Electron +
+React + CodeMirror 6** sobre una API REST propia: cuenta con email o GitHub,
+markdown de verdad, carpetas anidadas, etiquetas, estados, wiki-links, grafo 3D
+y un modo offline-first que guarda una caché por cuenta.
 
-Esta página es la presentación de nts: la app funcionando dentro del hero, cuatro
-capturas reales de la app y un film corto grabado usándola.
+## El prototipo web
 
-## Qué puedes hacer con nts
+Esta web **es la app, en el navegador**. No hay una landing aparte: la barra
+lateral, la lista y el editor funcionan, y las notas son el contenido del sitio.
+Cada nota explica una parte real de nts y muchas llevan una demo que se puede
+usar:
 
-**Escribir.** Markdown de verdad: títulos, listas, código, tablas. El texto es el
-formato, sin bloques que arrastrar ni menús que abrir.
+- **Escribir**: editor markdown con barra de formato y vista previa real
+  (`marked`).
+- **Carpetas**: árbol anidado que filtra la lista.
+- **Etiquetas y estados**: se añaden, se quitan y actualizan los contadores de la
+  barra lateral.
+- **Enlaces**: `[[Nota]]` se resuelve y navega; backlinks y enlaces salientes.
+- **Grafo**: canvas 3D interactivo con las notas y sus enlaces.
+- **Dibujo**: lienzo con lápiz, borrador y tres fondos.
+- **Sin conexión**: cola de cambios simulada, con reconexión.
+- **Exportar**: descarga real de un `.md` o `.json` de ejemplo.
 
-**Ordenar.** Carpetas dentro de carpetas, hasta donde necesites. Una nota puede
-estar en una carpeta del viaje, llevar dos o tres etiquetas y tener uno de cuatro
-estados, si te apetece usarlos.
+La app de escritorio original sigue siendo Electron; esto es un prototipo de
+producto **React + Vite**, sin API ni base de datos. Guardar, sincronizar y la
+cuenta están simulados (el estado vive en la pestaña).
 
-**Encontrar.** Escribes y aparece. La búsqueda mira título, cuerpo y etiquetas:
-«lisboa» deja la lista en las notas del viaje y abres la que buscabas. `⌘K` abre
-la paleta de comandos desde cualquier sitio, `N` crea una nota.
+La dirección anterior — la landing oscura con capturas y film — sigue disponible
+en `/?v=d`.
 
-**Conectar.** Dentro de una nota escribes `[[el título de otra]]` y las dos quedan
-enlazadas: la otra te devuelve el enlace en sus backlinks. nts no adivina de qué
-hablan tus notas; el enlace lo pones tú.
+## Comandos
 
-**Mirar el mapa.** El grafo dibuja lo que ya escribiste como un cerebro que gira.
-Hay tres vistas —3D, cortex y folders— y cada región lleva el nombre de una
-carpeta. Es el índice, no otra cosa que mantener.
+```bash
+bun install
+bun run dev        # 127.0.0.1:5173
+bun run build      # tsc -b + vite build
+bun run preview    # sirve dist en 127.0.0.1
+```
 
-**Trabajar sin red.** Todo está en tu dispositivo. Si te quedas sin conexión,
-sigues escribiendo; cuando vuelve, se pone al día sola.
+## Mapa
 
-**Llevarte tus datos.** Las notas se guardan como `.json` legible en tu disco.
-Exportas cuando quieras y no dependes de nadie para abrirlas.
+- `src/web/WebApp.tsx`: barra, sidebar, lista, editor y paleta (`Ctrl/Cmd+K`).
+- `src/web/store.tsx`: estado (notas, vistas, filtros, cola offline).
+- `src/web/data.ts`: carpetas, notas y textos de la lista.
+- `src/web/views.tsx`: cuerpo de cada nota.
+- `src/web/demos.tsx`: demos interactivas.
+- `src/styles/web.css`: toda la superficie web.
+- `src/variants/PageD.tsx`, `src/styles/d.css`: landing anterior (`?v=d`).
 
-## Dónde
+## La app de escritorio
 
-nts funciona en **Windows** y **Linux**. La versión actual es la 1.3.0 y las
-descargas están en [las releases del proyecto](https://github.com/lyfthora/nts/releases).
-
-## Capturas y film
-
-Las cuatro capturas y el film de esta página se grabaron usando la app real, con
-una sesión abierta: crear una nota, crear una carpeta dentro de otra, buscar
-«lisboa», alejar el Brain Graph y arrastrarlo. No hay mockups ni montaje, y el film
-corre a velocidad real.
+El código y las releases están en
+[github.com/mbrianr/nts](https://github.com/mbrianr/nts) y
+[github.com/lyfthora/nts](https://github.com/lyfthora/nts). Windows y Linux,
+versión 1.3.0.
 
 ---
 

@@ -1,3 +1,11 @@
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/instrument-sans/index.css';
+import '@fontsource-variable/geist-mono/index.css';
+import '../styles/tokens.css';
+import '../styles/site.css';
+import '../styles/d.css';
+import '../styles/app.css';
 import NtsApp from '../app/NtsApp';
 import NtsFilm from '../components/NtsFilm';
 import { OfflineSyncMini, ThreadMini } from '../components/Chapters';
