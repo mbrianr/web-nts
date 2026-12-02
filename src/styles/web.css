@@ -138,7 +138,8 @@
 }
 
 .kbd,
-.w-lab kbd {
+.w-lab kbd,
+:where(.markdown-preview-content) kbd {
   display: inline-block;
   padding: 2px 4px;
   border: 1px solid #3c3c3c;
