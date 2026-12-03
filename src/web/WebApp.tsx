@@ -235,7 +235,7 @@ function Sidebar({
   return (
     <div className="sidebar">
       <div className="sidebar-header">
-        <pre className="ascii-logo">{`            ██╗
+        <pre className="ascii-logo">{`     
 ██████╗   ██████╗     ██████╗
 ██╔═══██╗ ╚═██╔═╝   ████╔═══╝
 ██║   ██║   ██║     ╚═══████╗
@@ -247,157 +247,157 @@ function Sidebar({
           <div className="sidebar-nav-content">
             {!settingsOpen ? (
               <>
-            <div className="nav-section" id="mainLinksSection">
-              <a
-                href="#"
-                className={`nav-item${view === 'all-notes' ? ' active' : ''}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  go('all-notes');
-                }}
-              >
-                <IconFile />
-                <span>All Notes</span>
-                <span className="nav-count">{notes.filter((note) => !note.trashed).length}</span>
-              </a>
-              <a
-                href="#"
-                className={`nav-item${view === 'brain' ? ' active' : ''}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  go('brain');
-                }}
-              >
-                <IconBrainNav />
-                <span>Brain Graph</span>
-              </a>
-              <a
-                href="#"
-                className={`nav-item${view === 'pinned' ? ' active' : ''}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  go('pinned');
-                }}
-              >
-                <IconPinNav />
-                <span>Pinned Notes</span>
-                <span className="nav-count">{pinnedCount}</span>
-              </a>
-              <a
-                href="#"
-                className={`nav-item${view === 'trash' ? ' active' : ''}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  go('trash');
-                }}
-              >
-                <IconTrash />
-                <span>Trash</span>
-                <span className="nav-count">{trashCount}</span>
-              </a>
-            </div>
-
-            <div className="nav-section">
-              <div className="nav-section-header">
-                <button
-                  className={`nav-collapse-btn${collapsed.folders ? ' collapsed' : ''}`}
-                  onClick={() => setCollapsed((state) => ({ ...state, folders: !state.folders }))}
-                  aria-label="Toggle notebooks"
-                >
-                  <svg className="chevron" width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </button>
-                <span>Notebooks</span>
-                <div className="section-actions">
-                  <button className="section-action-btn export-btn disabled-premium" title="Premium feature" disabled>
-                    <IconExport />
-                  </button>
-                  <button
-                    className="section-action-btn new-folder-btn"
-                    title="New Folder"
-                    onClick={() => setCollapsed((state) => ({ ...state, folders: false }))}
+                <div className="nav-section" id="mainLinksSection">
+                  <a
+                    href="#"
+                    className={`nav-item${view === 'all-notes' ? ' active' : ''}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      go('all-notes');
+                    }}
                   >
-                    +
-                  </button>
+                    <IconFile />
+                    <span>All Notes</span>
+                    <span className="nav-count">{notes.filter((note) => !note.trashed).length}</span>
+                  </a>
+                  <a
+                    href="#"
+                    className={`nav-item${view === 'brain' ? ' active' : ''}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      go('brain');
+                    }}
+                  >
+                    <IconBrainNav />
+                    <span>Brain Graph</span>
+                  </a>
+                  <a
+                    href="#"
+                    className={`nav-item${view === 'pinned' ? ' active' : ''}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      go('pinned');
+                    }}
+                  >
+                    <IconPinNav />
+                    <span>Pinned Notes</span>
+                    <span className="nav-count">{pinnedCount}</span>
+                  </a>
+                  <a
+                    href="#"
+                    className={`nav-item${view === 'trash' ? ' active' : ''}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      go('trash');
+                    }}
+                  >
+                    <IconTrash />
+                    <span>Trash</span>
+                    <span className="nav-count">{trashCount}</span>
+                  </a>
                 </div>
-              </div>
 
-              <div className={`nav-subsection${collapsed.folders ? ' collapsed' : ''}`} id="foldersSection">
-                <div className="folder-tree">{rows}</div>
-              </div>
-            </div>
+                <div className="nav-section">
+                  <div className="nav-section-header">
+                    <button
+                      className={`nav-collapse-btn${collapsed.folders ? ' collapsed' : ''}`}
+                      onClick={() => setCollapsed((state) => ({ ...state, folders: !state.folders }))}
+                      aria-label="Toggle notebooks"
+                    >
+                      <svg className="chevron" width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                    <span>Notebooks</span>
+                    <div className="section-actions">
+                      <button className="section-action-btn export-btn disabled-premium" title="Premium feature" disabled>
+                        <IconExport />
+                      </button>
+                      <button
+                        className="section-action-btn new-folder-btn"
+                        title="New Folder"
+                        onClick={() => setCollapsed((state) => ({ ...state, folders: false }))}
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
 
-            <div className="nav-section">
-              <div className="nav-section-header">
-                <button
-                  className={`nav-collapse-btn${collapsed.status ? ' collapsed' : ''}`}
-                  onClick={() => setCollapsed((state) => ({ ...state, status: !state.status }))}
-                  aria-label="Toggle statuses"
-                >
-                  <svg className="chevron" width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </button>
-                <span>Status</span>
-              </div>
+                  <div className={`nav-subsection${collapsed.folders ? ' collapsed' : ''}`} id="foldersSection">
+                    <div className="folder-tree">{rows}</div>
+                  </div>
+                </div>
 
-              <div className={`nav-subsection${collapsed.status ? ' collapsed' : ''}`} id="statusSection">
-                {STATUS_ORDER.map((status) => (
-                  <a
-                    key={status}
-                    href="#"
-                    className={`nav-item${view === `status:${status}` ? ' active' : ''}`}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      go(`status:${status}`);
-                    }}
-                  >
-                    <span
-                      className={`status-dot status-${status}`}
-                      style={{ backgroundImage: `url(${STATUS_META[status].icon})` }}
-                    />
-                    <span>
-                      {status === 'onhold' ? 'On Hold' : status.charAt(0).toUpperCase() + status.slice(1)}
-                    </span>
-                    <span className="nav-count">{statusCounts[status] ?? 0}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
+                <div className="nav-section">
+                  <div className="nav-section-header">
+                    <button
+                      className={`nav-collapse-btn${collapsed.status ? ' collapsed' : ''}`}
+                      onClick={() => setCollapsed((state) => ({ ...state, status: !state.status }))}
+                      aria-label="Toggle statuses"
+                    >
+                      <svg className="chevron" width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                    <span>Status</span>
+                  </div>
 
-            <div className="nav-section">
-              <div className="nav-section-header">
-                <button
-                  className={`nav-collapse-btn${collapsed.tags ? ' collapsed' : ''}`}
-                  onClick={() => setCollapsed((state) => ({ ...state, tags: !state.tags }))}
-                  aria-label="Toggle tags"
-                >
-                  <svg className="chevron" width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </button>
-                <span>Tags</span>
-              </div>
+                  <div className={`nav-subsection${collapsed.status ? ' collapsed' : ''}`} id="statusSection">
+                    {STATUS_ORDER.map((status) => (
+                      <a
+                        key={status}
+                        href="#"
+                        className={`nav-item${view === `status:${status}` ? ' active' : ''}`}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          go(`status:${status}`);
+                        }}
+                      >
+                        <span
+                          className={`status-dot status-${status}`}
+                          style={{ backgroundImage: `url(${STATUS_META[status].icon})` }}
+                        />
+                        <span>
+                          {status === 'onhold' ? 'On Hold' : status.charAt(0).toUpperCase() + status.slice(1)}
+                        </span>
+                        <span className="nav-count">{statusCounts[status] ?? 0}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
 
-              <div className={`nav-subsection${collapsed.tags ? ' collapsed' : ''}`} id="tagsSection">
-                {tagCounts.map(({ tag, count }) => (
-                  <a
-                    key={tag}
-                    href="#"
-                    className={`nav-item nav-nested${view === `tag:${tag}` ? ' active' : ''}`}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      go(`tag:${tag}`);
-                    }}
-                  >
-                    <span className="tag-hash">#</span>
-                    <span>{tag}</span>
-                    <span className="nav-count">{count}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
+                <div className="nav-section">
+                  <div className="nav-section-header">
+                    <button
+                      className={`nav-collapse-btn${collapsed.tags ? ' collapsed' : ''}`}
+                      onClick={() => setCollapsed((state) => ({ ...state, tags: !state.tags }))}
+                      aria-label="Toggle tags"
+                    >
+                      <svg className="chevron" width={12} height={12} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                    <span>Tags</span>
+                  </div>
+
+                  <div className={`nav-subsection${collapsed.tags ? ' collapsed' : ''}`} id="tagsSection">
+                    {tagCounts.map(({ tag, count }) => (
+                      <a
+                        key={tag}
+                        href="#"
+                        className={`nav-item nav-nested${view === `tag:${tag}` ? ' active' : ''}`}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          go(`tag:${tag}`);
+                        }}
+                      >
+                        <span className="tag-hash">#</span>
+                        <span>{tag}</span>
+                        <span className="nav-count">{count}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
               </>
             ) : null}
           </div>
@@ -511,9 +511,8 @@ function NotesListPanel() {
               ) : null}
 
               <div
-                className={`note-list-item-preview${
-                  note.excerpt || note.content ? '' : ' note-list-item-empty'
-                }`}
+                className={`note-list-item-preview${note.excerpt || note.content ? '' : ' note-list-item-empty'
+                  }`}
               >
                 {note.excerpt || note.content || (view === 'trash' ? 'Trashed note' : 'Empty note')}
               </div>
