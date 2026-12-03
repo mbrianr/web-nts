@@ -3,11 +3,11 @@ import type { ReactNode } from 'react';
 import { marked } from 'marked';
 import { useNts } from './store';
 import { REPO, RELEASES, STATUS_META, VERSION } from './data';
+import BrainGraph from './BrainGraph';
 import {
   DrawLab,
   ExportLab,
   FolderLab,
-  GraphLab,
   LinkLab,
   MarkdownLab,
   OfflineLab,
@@ -184,9 +184,10 @@ function GraphNote() {
     <>
       <p>
         El grafo es el índice de lo que ya escribiste, no una cosa más que mantener. Cada nodo es una nota, cada
-        arista un enlace, y el color viene de la carpeta. Arrastra para girarlo y pulsa un nodo para abrir su nota.
+        arista un enlace, y las regiones se agrupan solas por lo que se enlaza. Arrastra para girarlo y pulsa un nodo
+        para abrir su nota.
       </p>
-      <GraphLab />
+      <BrainGraph compact />
       <p>
         En la app son tres vistas sobre el mismo grafo: <strong>3D</strong> con la forma del cerebro,{' '}
         <strong>cortex</strong> para leer las regiones y <strong>folders</strong> para ver las carpetas como bloques.

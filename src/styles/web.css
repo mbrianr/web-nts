@@ -128,17 +128,7 @@
   opacity: 0.6;
 }
 
-.w-lab code {
-  padding: 1px 5px;
-  border-radius: 3px;
-  background: #262626;
-  color: #d8e2ff;
-  font-family: 'Atkinson Hyperlegible', monospace;
-  font-size: 0.92em;
-}
-
 .kbd,
-.w-lab kbd,
 :where(.markdown-preview-content) kbd {
   display: inline-block;
   padding: 2px 4px;
@@ -182,31 +172,6 @@
 }
 
 /* ---------------- lab shell ---------------- */
-
-.w-lab {
-  margin: 18px 0 24px;
-  overflow: hidden;
-  border: 1px solid #2f2f2f;
-  border-radius: 7px;
-  background: #121212;
-}
-
-.w-lab-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 8px 12px;
-  border-bottom: 1px solid #2f2f2f;
-  background: #191919;
-  color: #767676;
-  font-size: 8.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.w-lab-body {
-  padding: 12px;
-}
 
 .w-lab-hint {
   margin: 10px 0 0;
@@ -815,48 +780,25 @@
   font-size: 10.5px;
 }
 
-/* ---------------- graph ---------------- */
+/* ---------------- brain graph ---------------- */
 
-.w-graph {
+.w-brain-embed {
+  position: relative;
+  height: 380px;
+  margin: 18px 0 4px;
   overflow: hidden;
   border: 1px solid #2c2c2c;
   border-radius: 6px;
-  background: #080a10;
+  background: #1a1a1a;
 }
 
-.w-graph-stage {
-  position: relative;
-  height: 360px;
-  background:
-  radial-gradient(90% 90% at 50% 42%, rgba(52, 76, 118, 0.35) 0%, rgba(10, 14, 24, 0.15) 50%, transparent 72%),
-  radial-gradient(150% 150% at 50% 45%, #0d1420 0%, #080a10 55%, #05060a 100%);
+@media (max-width: 900px) {
+  .w-brain-embed {
+    height: 300px;
+  }
 }
 
-.w-graph-stage::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-  linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-  linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(70% 70% at 50% 50%, #000 20%, transparent 78%);
-}
-
-.w-graph-stage canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  cursor: grab;
-  touch-action: none;
-}
-
-.w-graph-stage canvas:active {
-  cursor: grabbing;
-}
-
-.w-graph-caption {
+.brain-graph-embed-hint {
   position: absolute;
   bottom: 10px;
   left: 12px;
@@ -865,49 +807,11 @@
   font-size: 9px;
   letter-spacing: 0.04em;
   pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
-.w-graph-legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 10px;
-  border-top: 1px solid #232833;
-  background: #0c0f16;
-}
-
-.w-graph-legend button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 2px 6px;
-  border-radius: 3px;
-  color: #9aa6bd;
-  font-size: 9px;
-}
-
-.w-graph-legend button:hover {
-  background: #161c28;
-  color: #e3e8f2;
-}
-
-.w-graph-legend i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-}
-
-.w-graph-legend button span {
-  color: #5f6a80;
-}
-
-.w-graph-legend-note {
-  margin-left: auto;
-  color: #4f5a70;
-  font-size: 8px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.brain-graph-container.is-resting .brain-graph-embed-hint {
+  opacity: 0;
 }
 
 /* ---------------- drawing ---------------- */
@@ -1349,10 +1253,6 @@
     grid-template-columns: 1fr;
   }
 
-  .w-graph-stage {
-    height: 290px;
-  }
-
   .w-scratch {
     padding: 20px 16px 6px;
   }
@@ -1397,30 +1297,6 @@
   margin-top: 16px;
 }
 
-.w-graph.is-full {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  height: 100%;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-}
-
-.w-graph.is-full .w-graph-stage {
-  flex: 1;
-  height: auto;
-  min-height: 0;
-}
-
-.w-graph.is-full .w-graph-caption {
-  padding-bottom: 14px;
-}
-
-.w-graph.is-full .w-graph-legend {
-  padding-bottom: 14px;
-}
-
 /* ------------------------------------------------------------------
    Web adapters — the only glue the site needs on top of ./nts.
    ------------------------------------------------------------------ */
@@ -1459,6 +1335,7 @@
 }
 
 .brain-view {
+  position: relative;
   display: flex;
   flex: 1;
   min-width: 0;

@@ -7,7 +7,7 @@ React + CodeMirror 6** sobre una API REST propia: cuenta con email o GitHub,
 markdown de verdad, carpetas anidadas, etiquetas, estados, wiki-links, grafo 3D
 y un modo offline-first que guarda una caché por cuenta.
 
-## El prototipo web
+## La web
 
 Esta web **es la app, en el navegador**. No hay una landing aparte: la barra
 lateral, la lista y el editor funcionan, y las notas son el contenido del sitio.
@@ -20,17 +20,15 @@ usar:
 - **Etiquetas y estados**: se añaden, se quitan y actualizan los contadores de la
   barra lateral.
 - **Enlaces**: `[[Nota]]` se resuelve y navega; backlinks y enlaces salientes.
-- **Grafo**: canvas 3D interactivo con las notas y sus enlaces.
+- **Grafo**: el mismo cerebro 3D de la app (Three.js), con regiones, paletas,
+  presets de cámara y búsqueda.
 - **Dibujo**: lienzo con lápiz, borrador y tres fondos.
 - **Sin conexión**: cola de cambios simulada, con reconexión.
 - **Exportar**: descarga real de un `.md` o `.json` de ejemplo.
 
-La app de escritorio original sigue siendo Electron; esto es un prototipo de
-producto **React + Vite**, sin API ni base de datos. Guardar, sincronizar y la
-cuenta están simulados (el estado vive en la pestaña).
-
-La dirección anterior — la landing oscura con capturas y film — sigue disponible
-en `/?v=d`.
+La app de escritorio original sigue siendo Electron; esta versión web es
+**React + Vite**, sin API ni base de datos. Guardar, sincronizar y la cuenta
+están simulados (el estado vive en la pestaña).
 
 ## Comandos
 
@@ -47,9 +45,10 @@ bun run preview    # sirve dist en 127.0.0.1
 - `src/web/store.tsx`: estado (notas, vistas, filtros, cola offline).
 - `src/web/data.ts`: carpetas, notas y textos de la lista.
 - `src/web/views.tsx`: cuerpo de cada nota.
+- `src/web/BrainGraph.tsx`: el grafo, con los módulos de `src/web/brain/`.
 - `src/web/demos.tsx`: demos interactivas.
-- `src/styles/web.css`: toda la superficie web.
-- `src/variants/PageD.tsx`, `src/styles/d.css`: landing anterior (`?v=d`).
+- `src/styles/nts/`: CSS de la app de escritorio.
+- `src/styles/web.css`: adaptadores y estilos de las demos.
 
 ## La app de escritorio
 

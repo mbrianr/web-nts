@@ -4,7 +4,7 @@ import { NtsProvider, useNts } from './store';
 import type { View } from './store';
 import { FOLDERS, STATUS_META, STATUS_ORDER, childFolders } from './data';
 import type { Status } from './data';
-import { GraphLab } from './demos';
+import BrainGraph from './BrainGraph';
 import { NoteView } from './views';
 import MarkdownToolbar from './MarkdownToolbar';
 
@@ -872,16 +872,9 @@ function EditorPanel() {
 /* ---------------- brain ---------------- */
 
 function BrainPane() {
-  const { select, setView } = useNts();
   return (
     <div className="brain-view">
-      <GraphLab
-        full
-        onOpen={(id) => {
-          select(id);
-          setView('all-notes');
-        }}
-      />
+      <BrainGraph />
     </div>
   );
 }
