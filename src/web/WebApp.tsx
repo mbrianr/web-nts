@@ -235,7 +235,12 @@ function Sidebar({
   return (
     <div className="sidebar">
       <div className="sidebar-header">
-        <pre className="ascii-logo">{`█░░ ▄▀█ █ █▄░█\n█▄▄ █▀█ █ █░▀█`}</pre>
+        <pre className="ascii-logo">{`            ██╗
+██████╗  ██████╗    ██████╗
+██╔═══██╗╚═██╔═╝  ████╔═══╝
+██║   ██║  ██║    ╚═══████╗
+██║   ██║  ╚═████╗██████╔═╝
+╚═╝   ╚═╝    ╚═══╝╚═════╝`}</pre>
       </div>
       <div className="sidebar-scroll-container">
         <nav className="sidebar-nav">

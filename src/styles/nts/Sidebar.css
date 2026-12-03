@@ -14,8 +14,8 @@
 }
 
 .sidebar-header {
-    height: 94px;
-    padding: 14px;
+    height: 100px;
+    padding: 10px;
     border-bottom: 1px solid #2d2d2d;
     display: flex;
     align-items: center;
@@ -23,11 +23,11 @@
 }
 
 .ascii-logo {
-    font-family: "Atkinson Hyperlegible", sans-serif;
-    font-size: 16px;
-    line-height: 1.1;
+    font-family: "Cascadia Mono", Consolas, "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 1;
     color: #e5e5e5;
-    font-weight: bold;
+    font-weight: normal;
     width: fit-content;
     margin: 0 auto;
     display: block;
