@@ -1,9 +1,10 @@
-import { useMemo } from 'react';
+import { Suspense, lazy, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { marked } from 'marked';
 import { useNts } from './store';
 import { REPO, RELEASES, STATUS_META, VERSION } from './data';
-import BrainGraph from './BrainGraph';
+/* The graph (and Three.js) loads only when this note opens. */
+const BrainGraph = lazy(() => import('./BrainGraph'));
 import {
   DrawLab,
   ExportLab,
@@ -187,7 +188,9 @@ function GraphNote() {
         arista un enlace, y las regiones se agrupan solas por lo que se enlaza. Arrastra para girarlo y pulsa un nodo
         para abrir su nota.
       </p>
-      <BrainGraph compact />
+      <Suspense fallback={<div className="w-brain-embed" />}>
+        <BrainGraph compact />
+      </Suspense>
       <p>
         En la app son tres vistas sobre el mismo grafo: <strong>3D</strong> con la forma del cerebro,{' '}
         <strong>cortex</strong> para leer las regiones y <strong>folders</strong> para ver las carpetas como bloques.

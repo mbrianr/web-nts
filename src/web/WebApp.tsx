@@ -1,12 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
 import { NtsProvider, useNts } from './store';
 import type { View } from './store';
 import { FOLDERS, STATUS_META, STATUS_ORDER, childFolders } from './data';
 import type { Status } from './data';
-import BrainGraph from './BrainGraph';
 import { NoteView } from './views';
 import MarkdownToolbar from './MarkdownToolbar';
+
+/* Three.js only loads when the graph view opens. */
+const BrainGraph = lazy(() => import('./BrainGraph'));
 
 /* Dates, formatted as the desktop list does. */
 const timeFormatter = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
@@ -874,7 +876,15 @@ function EditorPanel() {
 function BrainPane() {
   return (
     <div className="brain-view">
-      <BrainGraph />
+      <Suspense
+        fallback={
+          <div className="brain-graph-loading">
+            <div>Mapping your brain…</div>
+          </div>
+        }
+      >
+        <BrainGraph />
+      </Suspense>
     </div>
   );
 }
